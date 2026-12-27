@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classical Cryptography System | Injibara University</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="university">
+        <h1>Classical Cryptography System</h1>
+        <p>Injibara University | Computer Security Assignment</p>
+        <p>Department of Computer Science | Group 5</p>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#objectives">Objectives</a>
+        <a href="#ciphers">Ciphers</a>
+        <a href="#comparison">Comparison</a>
+        <a href="#encrypt">Encrypt / Decrypt</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<!-- HOME SECTION -->
+<section id="home" class="hero">
+    <div class="hero-content">
+        <h2>Welcome to Classical Cryptography</h2>
+
+        <p>
+            Explore classical encryption and decryption techniques
+            using our interactive cryptography application.
+        </p>
+
+        <p>
+            Learn how Caesar Multiple Shift, ROT13, Vigenere, and
+            Vernam ciphers protect messages through different
+            encryption methods.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#ciphers" class="btn">Explore Ciphers</a>
+            <a href="#encrypt" class="btn btn-outline">Start Encryption</a>
+        </div>
+    </div>
+</section>
+
+<!-- OBJECTIVES -->
+<section id="objectives" class="section">
+    <h2 class="section-title">Project Objectives</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Understand Cryptography</h3>
+            <p>
+                Learn the basic principles of classical encryption
+                and decryption techniques.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Encrypt Messages</h3>
+            <p>
+                Convert readable plaintext into ciphertext
+                using different classical ciphers.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Decrypt Messages</h3>
+            <p>
+                Recover the original message using the
+                correct cipher and key.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Study Security</h3>
+            <p>
+                Understand the weaknesses and limitations
+                of classical cryptographic techniques.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CIPHER SECTION -->
+<section id="ciphers" class="section dark-section">
+
+    <h2 class="section-title">Our Cryptography Techniques</h2>
+
+    <p class="section-description">
+        Click View Details to learn how each cipher works.
+    </p>
+
+    <div class="cipher-container">
+
+        <!-- CAESAR -->
+        <div class="cipher-card">
+            <h3>Caesar Multiple Shift</h3>
+
+            <p>Uses repeating shifts of 3, 5, and 7.</p>
+
+            <button class="details-btn"
+                onclick="toggleDetails('caesar-details', this)">
+                View Details
+            </button>
+
+            <div id="caesar-details" class="details hidden">
+
+                <h4>Introduction</h4>
+                <p>
+                    Caesar Multiple Shift is a classical substitution
+                    cipher. It encrypts letters by shifting them
+                    forward in the alphabet using a repeating
+                    sequence of shift values.
+                </p>
+
+                <h4>Keys Used</h4>
+                <p>The repeating shift values are 3, 5, and 7.</p>
+
+                <h4>How It Works</h4>
+                <p>
+                    The first letter is shifted by 3 positions.
+                    The second letter is shifted by 5 positions.
+                    The third letter is shifted by 7 positions.
+                    Then the sequence repeats.
+                </p>
+
+                <h4>Example</h4>
+                <p>
+                    Plaintext: HELLO<br>
+                    H + 3 = K<br>
+                    E + 5 = J<br>
+                    L + 7 = S<br>
+                    L + 3 = O<br>
+                    O + 5 = T<br>
+                    Ciphertext: KJSOT
+                </p>
+
+                <h4>Decryption</h4>
+                <p>
+                    Decryption subtracts the same shifts
+                    in the same repeating order.
+                </p>
+
+                <h4>Weakness</h4>
+                <p>
+                    The repeating shift pattern is limited and
+                    can be analyzed. It is not secure for
+                    modern communication.
+                </p>
+
+            </div>
+
+            <button class="select-btn"
+                onclick="selectCipher('caesar')">
+                Go to Cipher
+            </button>
+        </div>
+
+        <!-- ROT13 -->
+        <div class="cipher-card">
+            <h3>ROT13 Cipher</h3>
+
+            <p>Shifts every letter by 13 positions.</p>
+
+            <button class="details-btn"
+                onclick="toggleDetails('rot13-details', this)">
+                View Details
+            </button>
+
+            <div id="rot13-details" class="details hidden">
+
+                <h4>Introduction</h4>
+                <p>
+                    ROT13 is a substitution cipher that replaces
+                    every alphabetic letter with the letter
+                    13 positions after it.
+                </p>
+
+                <h4>Key Used</h4>
+                <p>
+                    ROT13 uses a fixed shift of 13.
+                    It does not require a separate keyword.
+                </p>
+
+                <h4>How It Works</h4>
+                <p>
+                    Each letter is moved 13 positions forward
+                    in the alphabet. After Z, the alphabet
+                    starts again at A.
+                </p>
+
+                <h4>Example</h4>
+                <p>
+                    Plaintext: HELLO<br>
+                    H becomes U<br>
+                    E becomes R<br>
+                    L becomes Y<br>
+                    L becomes Y<br>
+                    O becomes B<br>
+                    Ciphertext: URYYB
+                </p>
+
+                <h4>Decryption</h4>
+                <p>
+                    ROT13 uses the same operation for encryption
+                    and decryption. Applying ROT13 twice returns
+                    the original message.
+                </p>
+
+                <h4>Weakness</h4>
+                <p>
+                    ROT13 is not secure encryption.
+                    Anyone who knows the method can easily
+                    recover the original message.
+                </p>
+
+            </div>
+
+            <button class="select-btn"
+                onclick="selectCipher('rot13')">
+                Go to Cipher
+            </button>
+        </div>
+
+        <!-- VIGENERE -->
+        <div class="cipher-card">
+            <h3>Vigenere Cipher</h3>
+
+            <p>Uses a repeating keyword to encrypt text.</p>
+
+            <button class="details-btn"
+                onclick="toggleDetails('vigenere-details', this)">
+                View Details
+            </button>
+
+            <div id="vigenere-details" class="details hidden">
+
+                <h4>Introduction</h4>
+                <p>
+                    The Vigenere cipher is a polyalphabetic
+                    substitution cipher. It uses a keyword
+                    to determine the shift applied to each
+                    letter of the message.
+                </p>
+
+                <h4>Key Used</h4>
+                <p>
+                    A keyword containing alphabetic letters
+                    is required, such as KEY.
+                </p>
+
+                <h4>How It Works</h4>
+                <p>
+                    Each letter in the keyword determines
+                    the shift for the corresponding message
+                    letter. The keyword repeats until the
+                    message is completed.
+                </p>
+
+                <h4>Example</h4>
+                <p>
+                    Plaintext: HELLO<br>
+                    Keyword: KEYKE<br>
+                    H + K = R<br>
+                    E + E = I<br>
+                    L + Y = J<br>
+                    L + K = V<br>
+                    O + E = S<br>
+                    Ciphertext: RIJVS
+                </p>
+
+                <h4>Decryption</h4>
+                <p>
+                    Decryption subtracts the shifts represented
+                    by the same keyword to recover the original
+                    message.
+                </p>
+
+                <h4>Weakness</h4>
+                <p>
+                    Repeated keywords create patterns.
+                    With enough ciphertext, statistical analysis
+                    can help recover the key and original message.
+                </p>
+
+            </div>
+
+            <button class="select-btn"
+                onclick="selectCipher('vigenere')">
+                Go to Cipher
+            </button>
+        </div>
+
+        <!-- VERNAM -->
+        <div class="cipher-card">
+            <h3>Vernam Cipher</h3>
+
+            <p>Uses a random key for encryption.</p>
+
+            <button class="details-btn"
+                onclick="toggleDetails('vernam-details', this)">
+                View Details
+            </button>
+
+            <div id="vernam-details" class="details hidden">
+
+                <h4>Introduction</h4>
+                <p>
+                    The Vernam cipher uses a key to combine
+                    with the message letters to produce
+                    ciphertext.
+                </p>
+
+                <h4>Key Used</h4>
+                <p>
+                    In this application, the key contains
+                    random alphabetic letters and must have
+                    the same number of letters as the message.
+                </p>
+
+                <h4>How It Works</h4>
+                <p>
+                    Each letter is converted into a number
+                    from 0 to 25. The message value and key
+                    value are added modulo 26.
+                </p>
+
+                <h4>Example</h4>
+                <p>
+                    Plaintext: HELLO<br>
+                    Key: XMCKL<br>
+                    H + X = E<br>
+                    E + M = Q<br>
+                    L + C = N<br>
+                    L + K = V<br>
+                    O + L = Z<br>
+                    Ciphertext: EQNVZ
+                </p>
+
+                <h4>Decryption</h4>
+                <p>
+                    Decryption subtracts each key value
+                    from the ciphertext value modulo 26.
+                    The same key must be used.
+                </p>
+
+                <h4>Security</h4>
+                <p>
+                    A true one-time pad requires a uniformly
+                    random key as long as the message, kept
+                    secret and never reused. This educational
+                    implementation demonstrates modulo-26
+                    letter operations.
+                </p>
+
+            </div>
+
+            <button class="select-btn"
+                onclick="selectCipher('vernam')">
+                Go to Cipher
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<!-- COMPARISON -->
+<section id="comparison" class="section">
+
+    <h2 class="section-title">Cipher Comparison</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Cipher</th>
+                    <th>Key</th>
+                    <th>Method</th>
+                    <th>Security</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Caesar Multiple Shift</td>
+                    <td>3, 5, 7</td>
+                    <td>Substitution</td>
+                    <td>Weak</td>
+                </tr>
+
+                <tr>
+                    <td>ROT13</td>
+                    <td>Fixed 13</td>
+                    <td>Substitution</td>
+                    <td>Very Weak</td>
+                </tr>
+
+                <tr>
+                    <td>Vigenere</td>
+                    <td>Repeating Keyword</td>
+                    <td>Polyalphabetic Substitution</td>
+                    <td>Weak</td>
+                </tr>
+
+                <tr>
+                    <td>Vernam</td>
+                    <td>Random Letter Key</td>
+                    <td>Modulo-26 Addition</td>
+                    <td>Depends on Key Use</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+<!-- ENCRYPTION -->
+<section id="encrypt" class="section dark-section">
+
+    <h2 class="section-title">Encryption and Decryption</h2>
+
+    <p class="section-description">
+        Select a cipher, enter your message, and encrypt or decrypt.
+    </p>
+
+    <div class="crypto-box">
+
+        <label for="cipherSelect">Select Cipher:</label>
+
+        <select id="cipherSelect" onchange="updateKeyField()">
+            <option value="caesar">Caesar Multiple Shift (3, 5, 7)</option>
+            <option value="rot13">ROT13 Cipher</option>
+            <option value="vigenere">Vigenere Cipher</option>
+            <option value="vernam">Vernam One-Time Pad</option>
+        </select>
+
+        <label for="message">Enter Your Message:</label>
+
+        <textarea id="message"
+            placeholder="Enter your plaintext or ciphertext here..."></textarea>
+
+        <label for="key">Encryption Key:</label>
+
+        <div class="key-row">
+            <input type="text" id="key"
+                placeholder="Enter keyword or random key">
+
+            <button class="generate-btn"
+                onclick="generateRandomKey()">
+                Generate Random Key
+            </button>
+        </div>
+
+        <div class="crypto-buttons">
+            <button class="encrypt-btn" onclick="processMessage('encrypt')">
+                Encrypt
+            </button>
+
+            <button class="decrypt-btn" onclick="processMessage('decrypt')">
+                Decrypt
+            </button>
+
+            <button class="clear-btn" onclick="clearFields()">
+                Clear
+            </button>
+        </div>
+
+        <label for="result">Result:</label>
+
+        <textarea id="result" readonly
+            placeholder="Your encrypted or decrypted result will appear here..."></textarea>
+
+        <button class="copy-btn" onclick="copyResult()">
+            Copy Result
+        </button>
+
+        <p id="status" class="status"></p>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+
+    <h2 class="section-title">About Our Project</h2>
+
+    <p>
+        This project demonstrates four classical cryptographic
+        techniques: Caesar Multiple Shift, ROT13, Vigenere,
+        and Vernam cipher.
+    </p>
+
+    <p>
+        The system supports encryption and decryption,
+        user input, key selection, random key generation,
+        and cipher comparison.
+    </p>
+
+    <div class="about-card">
+        <h3>Project Purpose</h3>
+
+        <p>
+            Our purpose is to understand how classical ciphers
+            work, how keys are used, and why traditional
+            encryption techniques have security limitations.
+        </p>
+    </div>
+
+    <div class="about-card">
+        <h3>Developed By</h3>
+
+        <p>Group 5</p>
+        <p>Department of Computer Science</p>
+        <p>Injibara University</p>
+    </div>
+
+</section>
+
+<footer>
+    <p>Group 5 | Computer Security | Injibara University</p>
+    <p>Classical Cryptography Educational Project</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
