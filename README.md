@@ -1,9 +1,10 @@
-"# classical-cryptography-system" 
+<!-- cSpell:ignore Injibara Vernam Vigenere -->
 
 # Classical Cryptography System
 
 ## Injibara University
-**Department of Computer Science | Computer Security Assignment | Group 5**
+
+### Department of Computer Science | Computer Security Assignment | Group 5
 
 ## Project Description
 
@@ -20,15 +21,19 @@ Classical Cryptography System is a web-based educational application that demons
 ## Cryptography Techniques
 
 ### 1. Caesar Multiple Shift
+
 Uses a repeating sequence of shifts 3, 5, and 7 to encrypt and decrypt messages.
 
 ### 2. ROT13 Cipher
+
 Shifts each alphabetic letter by 13 positions. The same operation is used for encryption and decryption.
 
 ### 3. Vigenere Cipher
+
 Uses a repeating keyword to determine the shift applied to each letter.
 
 ### 4. Vernam Cipher
+
 Uses a key to encrypt and decrypt messages through modulo-26 letter operations.
 
 ## Features
@@ -55,7 +60,10 @@ classical-cryptography-system/
 ├── index.html
 ├── style.css
 ├── script.js
-└── README.md
+├── README.md
+├── group 5 report.pdf
+├── Classical_Cryptography_System_SRS.md
+└── Classical_Cryptography_System_SRS.docx
 ```
 
 ## How to Run
@@ -66,6 +74,13 @@ classical-cryptography-system/
 4. Select a cipher.
 5. Enter a message and the required key.
 6. Click Encrypt or Decrypt to process the message.
+
+## Documentation
+
+- [Software Requirements Specification (Markdown)](Classical_Cryptography_System_SRS.md)
+- [Software Requirements Specification (Word)](Classical_Cryptography_System_SRS.docx)
+
+The Markdown file is the editable source of truth. The installed SRS Writer extension does not export DOCX directly; the Word document is a formatted conversion of the Markdown.
 
 ## Project Purpose
 
